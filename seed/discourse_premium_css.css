@@ -1,0 +1,180 @@
+/* ============================================================================
+   discourse_premium_css.css
+   Стили премиум-групп для Discourse (forum.sabaneev.su)
+   Подключается через:  Admin → Customize → Themes → Common → CSS
+   ----------------------------------------------------------------------------
+   Группы:
+     premium_spinning  — синий  (#4A90D9)
+     premium_nahlyst   — зелёный (#7ED321)
+     premium_trophy    — золотой (#F5A623), жирный, трофейный тир
+   Discourse автоматически добавляет класс .group-<groupname> элементам,
+   которые относятся к пользователю этой группы (в topic-list, posts,
+   user-card и т. д.).
+   ============================================================================ */
+
+
+/* ---- Цветовые CSS-переменные ----------------------------------------------- */
+:root {
+    --premium-spinning-color: #4A90D9;
+    --premium-nahlyst-color:  #7ED321;
+    --premium-trophy-color:   #F5A623;
+
+    --premium-spinning-shadow: rgba(74, 144, 217, 0.45);
+    --premium-nahlyst-shadow:  rgba(126, 211, 33, 0.45);
+    --premium-trophy-shadow:   rgba(245, 166, 35, 0.55);
+}
+
+
+/* ============================================================================
+   1. ЦВЕТА НИКОВ
+   ============================================================================ */
+
+/* Спиннинг — синий */
+.group-premium_spinning .username a,
+.group-premium_spinning .username,
+.topic-list .group-premium_spinning a.trigger-user-card,
+.post-stream .group-premium_spinning .names .username a,
+a.mention.group-premium_spinning {
+    color: var(--premium-spinning-color) !important;
+}
+
+/* Нахлыст — зелёный */
+.group-premium_nahlyst .username a,
+.group-premium_nahlyst .username,
+.topic-list .group-premium_nahlyst a.trigger-user-card,
+.post-stream .group-premium_nahlyst .names .username a,
+a.mention.group-premium_nahlyst {
+    color: var(--premium-nahlyst-color) !important;
+}
+
+/* Трофей — золотой, полужирный */
+.group-premium_trophy .username a,
+.group-premium_trophy .username,
+.topic-list .group-premium_trophy a.trigger-user-card,
+.post-stream .group-premium_trophy .names .username a,
+a.mention.group-premium_trophy {
+    color: var(--premium-trophy-color) !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 1px var(--premium-trophy-shadow);
+}
+
+
+/* ============================================================================
+   2. РАМКИ АВАТАРОВ
+   ============================================================================ */
+
+/* Общие свойства рамки (круглая форма, плавный переход цвета) */
+.group-premium_spinning .avatar,
+.group-premium_nahlyst  .avatar,
+.group-premium_trophy   .avatar,
+.group-premium_spinning img.avatar,
+.group-premium_nahlyst  img.avatar,
+.group-premium_trophy   img.avatar {
+    border-radius: 50%;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Спиннинг */
+.group-premium_spinning .avatar,
+.group-premium_spinning img.avatar {
+    border: 2px solid var(--premium-spinning-color) !important;
+    box-shadow: 0 0 0 1px var(--premium-spinning-shadow);
+}
+
+/* Нахлыст */
+.group-premium_nahlyst .avatar,
+.group-premium_nahlyst img.avatar {
+    border: 2px solid var(--premium-nahlyst-color) !important;
+    box-shadow: 0 0 0 1px var(--premium-nahlyst-shadow);
+}
+
+/* Трофей — более заметная рамка: двойная обводка */
+.group-premium_trophy .avatar,
+.group-premium_trophy img.avatar {
+    border: 3px solid var(--premium-trophy-color) !important;
+    box-shadow:
+        0 0 0 1px #fff,
+        0 0 0 4px var(--premium-trophy-color),
+        0 0 8px var(--premium-trophy-shadow);
+}
+
+
+/* ============================================================================
+   3. БЕЙДЖ-ИКОНКИ РЯДОМ С НИКОМ
+   ----------------------------------------------------------------------------
+   Используем ::after для всех трёх групп. Иконка — эмодзи в круглом бейдже.
+   При желании можно заменить content на SVG через background-image.
+   ============================================================================ */
+
+.group-premium_spinning .username::after,
+.group-premium_nahlyst  .username::after,
+.group-premium_trophy   .username::after,
+.group-premium_spinning .names .first.username::after,
+.group-premium_nahlyst  .names .first.username::after,
+.group-premium_trophy   .names .first.username::after {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 5px;
+    font-size: 0.75em;
+    line-height: 1.25;
+    vertical-align: middle;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* Спиннинг — «удочка» */
+.group-premium_spinning .username::after,
+.group-premium_spinning .names .first.username::after {
+    content: "🎣 PRO";
+    background-color: var(--premium-spinning-color);
+}
+
+/* Нахлыст — «мушка» */
+.group-premium_nahlyst .username::after,
+.group-premium_nahlyst .names .first.username::after {
+    content: "🪰 FLY";
+    background-color: var(--premium-nahlyst-color);
+}
+
+/* Трофей — «корона / кубок» */
+.group-premium_trophy .username::after,
+.group-premium_trophy .names .first.username::after {
+    content: "🏆 TROPHY";
+    background-color: var(--premium-trophy-color);
+    color: #2a2106;
+    box-shadow: 0 0 6px var(--premium-trophy-shadow);
+}
+
+
+/* ============================================================================
+   4. UI-ДОБАВКИ (необязательно, но улучшает восприятие)
+   ============================================================================ */
+
+/* Подсветка карточки пользователя при наведении */
+.user-card.group-premium_trophy {
+    border-top: 3px solid var(--premium-trophy-color);
+}
+.user-card.group-premium_spinning {
+    border-top: 3px solid var(--premium-spinning-color);
+}
+.user-card.group-premium_nahlyst {
+    border-top: 3px solid var(--premium-nahlyst-color);
+}
+
+/* Акцент на имени в списке тем */
+.topic-list .group-premium_trophy .username {
+    font-weight: 700;
+}
+
+/* Мобильная адаптация — уменьшаем бейдж */
+@media (max-width: 600px) {
+    .group-premium_spinning .username::after,
+    .group-premium_nahlyst  .username::after,
+    .group-premium_trophy   .username::after {
+        font-size: 0.65em;
+        padding: 0 4px;
+    }
+}
